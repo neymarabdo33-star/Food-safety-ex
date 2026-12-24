@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FCEFE6" />
+  <title>Food Safety EX | The Masters Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">MA</div>
+      <div>
+        <div class="eyebrow">THE MASTERS ACADEMY</div>
+        <h1>Food Safety EX</h1>
+        <p>امتحان السلامة الغذائية واستخدام المواد الكيميائية</p>
+      </div>
+      <button class="text-btn" id="adminOpen">لوحة التصحيح</button>
+    </header>
+
+    <section class="panel intro" id="intro">
+      <span class="pill">الامتحان الإلكتروني</span>
+      <h2>أهلاً بك في امتحان السلامة الغذائية</h2>
+      <p class="intro-copy">يهدف هذا الامتحان إلى قياس مدى فهم الموظف لجميع نقاط السلامة المتعلقة في بيئة العمل، سواء كانت تتعلق بسلامة الغذاء أو المواد الكيميائية. يتكون الامتحان من أسئلة متنوعة تقيس الفهم بشكل أكبر. يجب على الموظف الحصول على مجموع درجات لا يقل عن 80% للنجاح في هذا الامتحان.</p>
+      <div class="stats">
+        <div><strong>100</strong><span>الدرجة النهائية</span></div>
+        <div><strong>80%</strong><span>درجة النجاح</span></div>
+        <div><strong>90</strong><span>ثانية لكل سؤال</span></div>
+      </div>
+      <h3>بيانات الموظف</h3>
+      <div class="fields">
+        <label>الاسم<input id="employeeName" autocomplete="name" required></label>
+        <label>كود الموظف<input id="employeeCode" inputmode="numeric" required></label>
+        <label>الوظيفة<input id="employeeRole" required></label>
+        <label>القسم<input id="department"></label>
+        <label>الفرع<input id="branch" required></label>
+      </div>
+      <button class="primary wide" id="startBtn">ابدأ الامتحان <span>←</span></button>
+      <p class="small-note">لن تظهر الإجابات الصحيحة أو الدرجة أثناء الامتحان. النتيجة النهائية بعد التصحيح، بما في ذلك الأسئلة المقالية.</p>
+    </section>
+
+    <section class="panel exam hidden" id="exam">
+      <div class="exam-head">
+        <div><span class="pill" id="sectionPill">القسم الأول</span><div class="progress-label" id="progressLabel">السؤال 1 من 56</div></div>
+        <div class="timer" id="timer">01:30</div>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="question-area">
+        <div class="q-number" id="qNumber">السؤال 1</div>
+        <h2 id="questionText"></h2>
+        <div id="answerArea"></div>
+      </div>
+      <div class="exam-actions">
+        <span class="small-note">اختر إجابة واحدة، أو اترك السؤال بدون إجابة.</span>
+        <button class="primary" id="nextBtn">التالي</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="submitted">
+      <div class="success-icon">✓</div>
+      <h2>تم تسليم الامتحان بنجاح</h2>
+      <p>تم حفظ إجاباتك. الأسئلة المقالية في انتظار المراجعة والتصحيح من الأكاديمية.</p>
+      <div class="pending-box">حالة الامتحان: <strong>في انتظار التصحيح</strong></div>
+      <p class="small-note">لن تظهر النتيجة النهائية إلا بعد اعتماد التصحيح.</p>
+    </section>
+
+    <section class="panel hidden" id="admin">
+      <div class="admin-head">
+        <div><span class="pill">إدارة الأكاديمية</span><h2>لوحة تصحيح الامتحانات</h2></div>
+        <button class="text-btn" id="adminClose">إغلاق</button>
+      </div>
+      <div id="adminLogin" class="admin-login">
+        <p>أدخل رمز مسؤول التصحيح.</p>
+        <input type="password" id="adminPin" placeholder="رمز الدخول">
+        <button class="primary" id="loginBtn">دخول</button>
+        <p class="small-note">الرمز الافتراضي في هذه النسخة التجريبية: 2468 — يجب تغييره قبل النشر.</p>
+      </div>
+      <div id="adminContent" class="hidden">
+        <div class="admin-tools">
+          <button class="secondary" id="exportBtn">تصدير النتائج CSV</button>
+          <button class="secondary" id="clearBtn">مسح بيانات هذا المتصفح</button>
+        </div>
+        <div id="attemptList"></div>
+        <div id="gradingArea" class="hidden"></div>
+      </div>
+    </section>
+    <footer>THE MASTERS ACADEMY <span>•</span> FOOD SAFETY EX</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
